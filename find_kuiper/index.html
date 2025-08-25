@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Amazon Kuiper Satellites</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Custom styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1 id="satelliteTitle">Find Amazon Kuiper</h1>
+            <p class="subtitle">Track Amazon Kuiper satellites in real-time</p>
+        </header>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-container">
+                <input type="text" id="locationInput" placeholder="Enter location name or coordinates (lat, lon)">
+                <button id="searchBtn" class="btn-primary">Find Satellites</button>
+                <button id="useLocationBtn" class="btn-secondary">📍 Use My Location</button>
+            </div>
+            
+        </div>
+
+        <!-- Results Section -->
+        <div id="resultsSection" class="results-section hidden">
+            <h2>Visible Satellites</h2>
+            <div id="satelliteList" class="satellite-list"></div>
+        </div>
+
+        <!-- Map Container -->
+        <div id="map" class="map-container"></div>
+
+        <!-- Info Panel -->
+        <div class="info-panel">
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">Total Satellites:</span>
+                    <span id="totalSatellites" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Currently Visible:</span>
+                    <span id="visibleSatellites" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Last Updated:</span>
+                    <span id="lastUpdated" class="stat-value">--</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="legend">
+            <h3>Legend</h3>
+            <div class="legend-item">
+                <span class="legend-color" style="background: #00ff00;"></span>
+                <span>Satellite Orbit Path</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color" style="background: #ffff00;"></span>
+                <span>Ground Track</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color" style="background: #ff0000;"></span>
+                <span>Coverage Area</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-marker">📍</span>
+                <span>Your Location</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Satellite.js for orbital calculations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/satellite.js/5.0.0/satellite.min.js"></script>
+    
+    <!-- Application scripts -->
+    <script src="satellite-data.js"></script>
+    <script src="satellite-tracker.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
